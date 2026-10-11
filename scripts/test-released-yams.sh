@@ -51,7 +51,7 @@ for command in curl git cargo; do
   }
 done
 
-LATEST_JSON=$(curl --fail --silent --show-error \
+LATEST_JSON=$(curl --fail --silent --show-error --location \
   https://api.github.com/repos/PonchoPig/yams/releases/latest)
 LATEST_REF=$(
   "$PYTHON3" -I - "$LATEST_JSON" <<'PY'
