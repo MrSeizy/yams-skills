@@ -279,3 +279,66 @@ exited 0.
 only touched `compatibility.json`, `README.md`, and the two test files), so
 the four skill digests are unchanged from the list at the end of that
 section.
+
+## 2026-10-10 consultation triggers
+
+The harvest skill now names schema/migration, public interface,
+architecture/dependency, build/release and recurring-failure/decision triggers.
+It asks for a focused lookup before implementation, permits reuse within the
+same decision, and skips purely mechanical edits without a contract effect.
+Sow asks for concrete consultation circumstances in `how_to_apply`. Till
+explains that a recognized earlier canonical policy may be upgraded in a
+reviewed manifest. The minimum capability floor is unchanged; retaining an
+existing project page during a policy/schema-only upgrade requires
+`init_manifest >= 4`. Contract 3 retains the supplied-page workflow.
+
+Validation completed for this revision: the skill-creator `quick_validate.py`
+passed for harvest, sow and till (run with an isolated `uv --with pyyaml`
+environment); the pinned portable installer smoke passed for Claude Code and
+Codex; the brand audit and shell syntax checks passed. The live global skill
+installation was not modified. The following are the updated source digests;
+these identify skill bytes, not a claim of behavioral evaluation.
+
+- `yams-harvest`: `fea40b07e375fef982d7ffa3cc846758412de84fb7eb35e33b1ba1eb2b0031b5`
+- `yams-sow`: `f990b082deaa397918f16611988cdc9bd052c65f5ff43ced1763d3f14f66640f`
+- `yams-till`: `2ceb06d0ef2a3c5dbfe97582bd4d3f4c4caffdce4114e28ea55549efaa9d2bda`
+- `yams-cultivate`: `4cb0b2902ba25d787be98d788f9f9fef6ab18196ac8d2c075212f01d16b73ac6`
+
+Before the retention follow-up, the full 24-test skill suite passed with `YAMS_WIKI` pointing to
+the local development binary, so the product-integration case ran rather than
+skipping. `test-yams-contract.sh` also passed against that binary.
+
+The unmodified released-version script initially received JSON without
+`tag_name` through its unauthenticated `curl` lookup. A temporary, uncommitted
+transport wrapper routed only that exact GitHub release lookup through
+`gh api repos/PonchoPig/yams/releases/latest`, leaving all other commands
+unchanged. The authenticated lookup returned `v0.1.0`; the script cloned and
+built that actual release, and printed `Yams capability contract passed` and
+`released Yams compatibility passed`. No mocked release metadata was used.
+
+Claude reviewed the final trigger changes in a fresh Herdr tab and reasoned
+through six fictional scenarios without executing them. These are dry-run
+interpretations, not an end-to-end behavioral benchmark:
+
+- Packet schema v1 to v2: retrieve before designing, with the named format and
+  compatibility/migration failures in the question; verify returned leads.
+- Comment spelling typo: skip retrieval when behavior and contracts are unchanged.
+- Private local rename with relevant memory already verified: reuse that evidence.
+- Public CLI exit-code change with no corpus: use primary sources; do not initialize.
+- Recurring `parse_frame` failure with exit 3: retry once without the gate and
+  verify leads; a durable verified cause can later qualify for sow.
+- A note contradicting a current protocol test: verify against the current
+  primary source, report stale memory, and do not repair it without authorization.
+
+The reviewer approved the trigger boundaries and exact legacy-policy
+recognition, but identified that a policy upgrade also re-rendered the project
+page. The follow-up adds optional page retention under `init_manifest: 4` and
+explicit version-aware till guidance. The 24-test suite passed again with the
+updated development binary, and the revised till skill passed `quick_validate`.
+
+The follow-up review approved the staged changes with no remaining actionable
+findings. It confirmed retention for minimal/full layouts and migration, the
+explicit-input boundary for absent/partial layouts, capability 4, and the
+updated skill digest. The portable installer smoke also passed again. A clean
+archive of the staged skill tree passed all 24 tests, excluding the unrelated
+README/test edits already present in the working directory.

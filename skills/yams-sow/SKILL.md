@@ -44,6 +44,12 @@ Save a bounded request outside the target and apply it with:
 yams-wiki write .agents/memory < /path/to/write-request.json
 ```
 
+Make `how_to_apply` actionable for future retrieval: name the concrete change,
+interface, schema, command or failure that should cause an agent to consult this
+fact, then say what to do. For example, "Before changing the fictional packet
+version, check the reader compatibility test." Use verified project names and
+constraints, not generic "remember this" guidance or invented triggers.
+
 A create request uses the schema's create shape. An update keeps the stored
 owner and status, sets `update: true`, and names the existing `target` slug.
 Do not hand-edit pages or the generated index.

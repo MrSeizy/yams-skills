@@ -45,14 +45,26 @@ and produce exactly one `## Project memory` section. Let Yams provide the
 canonical policy and layout; do not copy files or write the target directly.
 
 Create a private working directory with `mktemp -d`. Save the inspection
-JSON and a project-page JSON there. Do not copy `root` or
-`inspection_sha256` by hand. The project page states one durable fact:
+JSON there. Do not copy `root` or `inspection_sha256` by hand.
+
+On a valid `minimal` or `full` layout with `init_manifest >= 4`, omit the project-page
+input to retain its exact contents, dates, status and links. Supply a new page
+only when creating memory or deliberately replacing that page. Absent or partial
+layouts require explicit page input. Contract 3
+always requires and replaces the project page; for a policy/schema-only
+upgrade on that version, explain that retention needs `init_manifest >= 4`
+and stop for a Yams binary upgrade.
+
+When supplying a page, save its JSON in the private directory. It states one durable fact:
 what it is, why it is true, how to apply it, and what would falsify it.
 Do not pack toolchain, binaries, install path, and the local gate into
 the same fact.
 
 Omit `--agents-md` when `AGENTS.md` is missing or already contains the
-canonical Project memory section. When `AGENTS.md` has other instructions
+canonical Project memory section, including the recognized original version.
+Inspection reports the valid layout, not whether the policy needs an upgrade.
+The planner may propose upgrading that policy; review the operation
+with the rest of the manifest. When `AGENTS.md` has other instructions
 that must change, pass `--agents-md` with the exact desired file. Populate the required project-page keys with verified facts. Do not substitute conceptual aliases. Keep these temporary files outside the target.
 
 ### Complete project-page example
@@ -72,7 +84,7 @@ Replace the fictional values only with verified repository facts:
 ```
 
 Save the inspection and project-page JSON in the private working directory
-before planning.
+before planning when supplying a page; otherwise only the inspection is needed.
 
 ## Plan
 
@@ -82,14 +94,18 @@ Run once and preserve stdout byte-for-byte:
 yams-wiki init plan --from-inspect <inspection.json> --project-page <project-page.json> > <manifest.json>
 ```
 
+For an existing valid page with `init_manifest >= 4`, retain it by omitting
+`--project-page` from that command. Omit `project_page` (or use null) in a
+complete request JSON for the same behavior.
+
 Omit `--mode` to use `recommended_mode`. Pass `--mode` only when the user
 chose one. `--request` still accepts a complete plan-request JSON if you
 already have one.
 
 Present the saved manifest's `manifest_sha256`, destination root, `proposal`,
 `operations`, and every destination. Show authored file bodies in full:
-`AGENTS.md` when its `post_sha256` is not a bundled asset digest, and the
-project-context page always. For file operations whose `post_sha256` equals
+`AGENTS.md` when its `post_sha256` is not a bundled asset digest, and any
+created or replaced project-context page. For file operations whose `post_sha256` equals
 a value in `manifest.asset_sha256`, present the path, digest, and
 "canonical layout asset" instead of the file body. State the resulting
 layout and conflicts. Then stop for explicit approval.

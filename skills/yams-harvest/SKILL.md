@@ -1,12 +1,34 @@
 ---
 name: yams-harvest
-description: Use when project history, conventions, architectural decisions, prior failures, or durable shared knowledge may affect ordinary repository work, or when .agents/memory exists. Does not preserve findings.
+description: Use when repository work changes schemas, public interfaces, architecture, dependencies or build/release behavior, or when project history, prior decisions or recurring failures matter. Retrieves existing memory; does not initialize or preserve findings.
 ---
 
 # Harvest Yams memory
 
 Harvest shared project memory early, then verify consequential claims against
 primary sources. Memory supplies leads, never authority.
+
+## Consult before deciding
+
+Consult existing memory before choosing an implementation for these tasks:
+
+| Task | Focus the question on |
+| --- | --- |
+| Change a storage schema, frontmatter, persisted format or migration | Compatibility constraints and earlier migration failures for that format. |
+| Change a public API, CLI option, protocol message or error/exit contract | The named interface and why its existing behavior was chosen. |
+| Change architecture, dependencies, toolchains or build/release behavior | The affected component or command and constraints behind the current design. |
+| Diagnose a recurring or surprising failure, or revisit a design decision | The actual error, symbol or subsystem and prior attempts or rejected alternatives. |
+
+Use names from the task, such as the affected schema, command or symbol, in one
+focused question. Retrieve before committing to a design; a lookup only after
+implementation is too late to inform it. Verify consequential leads in current
+sources before applying them.
+
+Reuse relevant memory already verified for the same decision. Search again when
+the scope or evidence changes, rather than after every edit or tool call. Skip
+purely mechanical changes, such as comment typos or formatting, when they do not
+affect behavior, contracts or earlier decisions. An explicit request for project
+history still calls for retrieval.
 
 ## Retrieve
 
