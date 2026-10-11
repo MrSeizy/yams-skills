@@ -20,21 +20,41 @@ schemas, validation, manifests, filesystem safety, and recovery.
 
 ## Install
 
-Node.js 22.20 or newer is an installer only prerequisite. Node and `npx` are
-not Yams runtime dependencies.
+Node.js 22.20 or newer is an installer only prerequisite. If needed, Homebrew
+users can install it with `brew install node`. Node and `npx` are not Yams
+runtime dependencies.
 
-Install the everyday skills globally:
+Install all four skills globally:
 
 ```sh
-npx skills add PonchoPig/yams-skills --skill yams-harvest --skill yams-sow --skill yams-till --global
+npx skills add PonchoPig/yams-skills --skill '*' --global
 ```
 
-Install cultivation into a project when the maintenance workflow should travel
-with the repository:
+To share a reviewed copy of the maintenance skill with contributors, run this
+inside the repository, choose **Project** at the scope prompt, and commit the
+installed files:
 
 ```sh
 npx skills add PonchoPig/yams-skills --skill yams-cultivate
 ```
+
+The committed copy travels with `git clone` and can be customized for the
+project. In Claude Code, a personal (global) skill takes precedence over a
+project skill with the same name, per its
+[skill precedence rules](https://code.claude.com/docs/en/skills#resolve-skills-that-share-a-name).
+To use the project copy in Claude Code, remove its global copy for that harness:
+
+```sh
+npx skills remove yams-cultivate --global --agent claude-code
+```
+
+Reinstalling or updating global skills can restore that copy; repeat the removal
+afterward when using the project copy in Claude Code.
+
+Neither project nor global installations update automatically. Run
+`npx skills update` to choose a scope and refresh its installed skills.
+Updates can overwrite local customizations: save them before updating, then
+review the resulting diff and reapply any changes you need before committing.
 
 The `npx skills` tool asks which supported harnesses to target and owns their
 links or copies plus `skills-lock.json`. This repository does not maintain a

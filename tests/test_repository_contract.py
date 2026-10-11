@@ -49,14 +49,14 @@ class RepositoryContractTests(unittest.TestCase):
 
     def test_readme_pins_installation_and_repository_boundaries(self) -> None:
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        readme_lines = readme.splitlines()
         self.assertIn(
-            "npx skills add PonchoPig/yams-skills --skill yams-harvest "
-            "--skill yams-sow --skill yams-till --global",
-            readme,
+            "npx skills add PonchoPig/yams-skills --skill '*' --global",
+            readme_lines,
         )
         self.assertIn(
             "npx skills add PonchoPig/yams-skills --skill yams-cultivate",
-            readme,
+            readme_lines,
         )
         self.assertIn("Node.js 22.20 or newer", readme)
         self.assertIn("installer only", readme)
